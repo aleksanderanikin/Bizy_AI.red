@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разработка ботов-аналитиков для бизнеса под ключ</title>
+<meta name="description" content="Боты-аналитики под вашу задачу: собирают данные из CRM, ERP, рекламы и склада и присылают готовые инсайты в мессенджер.">
+<style>
+:root{--bg:#F4EEF2;--surf:#FFFFFF;--tx:#0C0C14;--mut:#625963;--line:#E4D9E0;--acc:#44142C;--acc2:#642444;--on:#FFFFFF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(244,238,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.logo b{color:#A83D5A}
+nav{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){nav{display:none}}
+.btn{display:inline-block;background:linear-gradient(135deg,#44142C,#642444);color:var(--on);padding:12px 22px;border-radius:12px;font-weight:600;border:0;font-size:15px;cursor:pointer}
+.btn.o{background:rgba(255,255,255,.55);color:var(--acc);border:1px solid #CDAAB9}
+.hero>*{min-width:0}
+.c:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(68,20,44,.09);border-color:#D7B8C7}
+.hw{background:radial-gradient(ellipse at 82% 18%,rgba(217,138,155,.16),transparent 38%)}
+.hw{position:relative;overflow:hidden}
+.hero{position:relative;z-index:1}
+.puz{position:absolute;left:0;top:0;height:100%;width:55%;pointer-events:none;opacity:.5;filter:drop-shadow(2px 4px 6px rgba(0,0,0,.1));-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 100%)}
+.puz use{fill:var(--surf)}
+.hero{padding:56px 20px 48px;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}}
+.tag{display:inline-block;font-size:13px;color:#642444;border:1px solid #E5C9D4;background:#F9EFF3;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 16px;letter-spacing:-1px}
+h1 span{color:var(--tx)}
+.lead{color:var(--mut);font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chat{background:linear-gradient(145deg,#FFFFFF 35%,#F8EDF2);border:1px solid #E6D6DE;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(68,20,44,.13)}
+.chat .h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.dot{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7A1F3D,#D98A9B);box-shadow:0 4px 12px rgba(122,31,61,.2)}
+.m{margin-top:12px;padding:10px 14px;border-radius:14px;font-size:14px;max-width:92%}
+.m.u{background:linear-gradient(135deg,#44142C,#7A1F3D);color:var(--on);margin-left:auto;border-bottom-right-radius:4px}
+.m.b{background:#F7F0F3;border:1px solid #EADDE3;border-bottom-left-radius:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:48px;margin-top:8px}
+.bars i{flex:1;background:linear-gradient(#D98A9B,#642444);border-radius:4px 4px 0 0}
+section{padding:56px 0}
+section.alt{background:linear-gradient(180deg,#FFFFFF 0%,#F8F1F4 100%);border-block:1px solid var(--line)}
+h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 10px;letter-spacing:-.5px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 32px;max-width:640px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.g{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.g{grid-template-columns:1fr}}
+.c{background:linear-gradient(145deg,#FFFFFF 65%,#FBF3F6);border:1px solid #E8DCE2;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(68,20,44,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+section.alt .c{background:linear-gradient(145deg,#F8F1F4,#F0E5EB);border-color:#E4D2DC}
+.c .i{font-size:26px;margin-bottom:8px}
+.c h3{margin:0 0 6px;font-size:17px}
+.c p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.steps>div{display:flex}
+.st{flex:1;display:flex;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.st::before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#44142C,#A83D5A);color:var(--on);display:grid;place-items:center;font-weight:700}
+.st h3{margin:0 0 4px;font-size:16px}.st p{margin:0;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:8px 16px;border:1px solid #E5D3DC;border-radius:99px;background:linear-gradient(135deg,#FFFFFF,#F8EFF3);font-size:14px;color:#44142C}
+details{cursor:pointer;border:1px solid #E6D8DF;border-radius:14px;background:linear-gradient(110deg,#FFFFFF,#FBF5F7);padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mut)}
+.form{background:linear-gradient(145deg,#FFFFFF,#F9F0F4);border:1px solid #E6D6DE;border-radius:20px;padding:28px;display:grid;gap:14px;max-width:560px}
+.form label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+.form textarea{resize:none;overflow:hidden;min-height:96px;display:block}
+.form input,.form textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);width:100%}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,11,11,.6);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.modal.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+.modal.on .box{transform:none}
+.modal .box{transform:translateY(18px) scale(.96);transition:transform .4s ease;background:linear-gradient(145deg,#FFFFFF,#F8EDF2);color:var(--tx);border-radius:20px;padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 12px;font-size:26px;letter-spacing:-.5px}
+.modal p{margin:0 0 24px;color:var(--mut)}
+footer{padding:32px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:#F0E7EC}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top">Bizy<b>_AI</b></a>
+<nav><a href="#tasks">Что умеют боты</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav>
+<a class="btn" href="#contact">Оставить заявку</a>
+</div></header>
+
+<main id="top">
+<div class="hw">
+<svg class="puz" viewBox="0 0 400 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+<defs><mask id="pm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="200" height="200"><rect x="-40" y="-40" width="200" height="200" fill="#fff"/><circle cx="0" cy="50" r="11" fill="#000"/><circle cx="50" cy="100" r="11" fill="#000"/></mask>
+<g id="pc"><g mask="url(#pm)"><rect width="100" height="100" rx="4"/><rect x="42" y="-8" width="16" height="14"/><circle cx="50" cy="-10" r="13"/><rect x="94" y="42" width="14" height="16"/><circle cx="110" cy="50" r="13"/></g></g></defs>
+<use href="#pc" transform="translate(-20 10) rotate(20 50 50) scale(.9)"/>
+<use href="#pc" transform="translate(70 -10) rotate(-15 50 50) scale(.8)"/>
+<use href="#pc" transform="translate(150 60) rotate(35 50 50) scale(.85)"/>
+<use href="#pc" transform="translate(20 140) rotate(-30 50 50) scale(.9)"/>
+<use href="#pc" transform="translate(110 200) rotate(10 50 50) scale(.8)"/>
+<use href="#pc" transform="translate(200 150) rotate(-10 50 50) scale(.7)"/>
+<use href="#pc" transform="translate(190 260) rotate(50 50 50) scale(.85)"/>
+<use href="#pc" transform="translate(-10 290) rotate(25 50 50) scale(.9)"/>
+<use href="#pc" transform="translate(80 350) rotate(-20 50 50) scale(.85)"/>
+<use href="#pc" transform="translate(160 420) rotate(40 50 50) scale(.8)"/>
+<use href="#pc" transform="translate(20 470) rotate(15 50 50) scale(.9)"/>
+<use href="#pc" transform="translate(120 520) rotate(-35 50 50) scale(.8)"/>
+</svg>
+<div class="w hero">
+<div>
+<span class="tag">Боты-аналитики под ключ</span>
+<h1>Бот, который сам <span>разбирает ваши данные</span> и говорит, что делать</h1>
+<p class="lead">Собираем данные из CRM, ERP, рекламных кабинетов и баз, обрабатываем и присылаем готовые инсайты в удобный мессенджер. Без шаблонов — под вашу задачу.</p>
+<div class="cta"><a class="btn" href="#contact">Обсудить проект</a><a class="btn o" href="#tasks">Что анализируем</a></div>
+</div>
+<div class="chat" aria-hidden="true">
+<div class="h"><div class="dot"></div>Бот-аналитик</div>
+<div class="m u">Как продажи за неделю?</div>
+<div class="m b">Выручка выросла, но конверсия из заявки в сделку просела в одном из каналов. Рекомендую пересмотреть бюджет по нему.
+<div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:90%"></i></div></div>
+<div class="m b">Остатки по 3 позициям закончатся через 5 дней. Сформировать заявку на закупку?</div>
+</div>
+</div>
+
+</div>
+<section class="alt" id="tasks"><div class="w">
+<h2>Что анализируют наши боты</h2>
+<p class="sub">Ключевые метрики бизнеса — в одном диалоге, в реальном времени.</p>
+<div class="g">
+<div class="c"><h3>Продажи</h3><p>Динамика выручки, воронка, средний чек, эффективность менеджеров и аномалии.</p></div>
+<div class="c"><h3>Поведение клиентов</h3><p>Сегменты, повторные покупки, отток и точки, где клиенты теряются.</p></div>
+<div class="c"><h3>Эффективность рекламы</h3><p>Стоимость лида и заказа по каналам, окупаемость и подсказки по перераспределению бюджета.</p></div>
+<div class="c"><h3>Складские остатки</h3><p>Прогноз дефицита и затоваривания, оборачиваемость, напоминания о закупке.</p></div>
+<div class="c"><h3>Алерты и отчёты</h3><p>Регулярные сводки по расписанию и мгновенные уведомления при отклонениях.</p></div>
+<div class="c"><h3>Ваша метрика</h3><p>Нужен нестандартный показатель? Спроектируем бота под вашу задачу.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>Интегрируемся с вашими системами</h2>
+<p class="sub">Данные подтягиваются автоматически — без ручных выгрузок и таблиц.</p>
+<div class="chips"><span>CRM</span><span>ERP</span><span>BI-системы</span><span>Базы данных</span><span>Рекламные кабинеты</span><span>Мессенджеры</span><span>Внутренние API</span></div>
+</div></section>
+
+<section class="alt" id="how"><div class="w">
+<h2>Как мы работаем</h2>
+<p class="sub">Один контактный человек и понятные этапы от идеи до запуска.</p>
+<div class="steps">
+<div><div class="st"><div><h3>Разбор задачи</h3><p>Выясняем, какие решения вы принимаете и какие данные для них нужны.</p></div></div></div>
+<div><div class="st"><div><h3>Проектирование</h3><p>Определяем источники, метрики, логику анализа и формат ответов.</p></div></div></div>
+<div><div class="st"><div><h3>Разработка и интеграции</h3><p>Подключаем CRM, ERP, BI и базы, настраиваем обработку данных.</p></div></div></div>
+<div><div class="st"><div><h3>Тестирование</h3><p>Проверяем точность расчётов и реакцию на нестандартные данные.</p></div></div></div>
+<div><div class="st"><div><h3>Запуск и обучение</h3><p>Выводим бота в рабочий мессенджер и показываем команде, как им пользоваться.</p></div></div></div>
+<div><div class="st"><div><h3>Развитие</h3><p>Дорабатываем сценарии и метрики по мере роста бизнеса.</p></div></div></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>Для кого</h2>
+<p class="sub">Работаем с компаниями любого масштаба — от стартапов до крупных корпораций. Подходит ритейлу, e-commerce, B2B, сервисным компаниям, маркетинговым и операционным командам.</p>
+<div class="g">
+<div class="c"><h3>Стартапам</h3><p>Быстрая картина по ключевым метрикам без найма отдельного аналитика.</p></div>
+<div class="c"><h3>Среднему бизнесу</h3><p>Единая точка правды вместо десятка отчётов в разных системах.</p></div>
+<div class="c"><h3>Корпорациям</h3><p>Интеграция в сложный контур и автоматизация регулярной отчётности.</p></div>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="w">
+<h2>Частые вопросы</h2><p class="sub"></p>
+<details><summary>Чем это отличается от готового BI-дашборда?</summary><p>Бот не просто показывает цифры, а анализирует их, выделяет отклонения и формулирует рекомендации. Отвечает в мессенджере на вопросы обычным языком.</p></details>
+<details><summary>Вы используете шаблонные решения?</summary><p>Нет. Каждый бот проектируется под конкретную бизнес-задачу и ваши источники данных.</p></details>
+<details><summary>С какими системами можно интегрироваться?</summary><p>CRM, ERP, BI, базы данных, рекламные сервисы и мессенджеры. Если у вас внутренняя система, подключимся через API.</p></details>
+<details><summary>Сколько стоит и как быстро запускаетесь?</summary><p>Зависит от числа источников данных и сложности аналитики. Точные сроки и стоимость называем после разбора задачи.</p></details>
+</div></section>
+
+<section id="contact"><div class="w">
+<h2>Расскажите о задаче</h2>
+<p class="sub">Опишите, какие данные хотите анализировать, — вернёмся с предложением.</p>
+<form class="form" id="f">
+<label>Имя<input name="n" required autocomplete="name"></label>
+<label>Телефон или e-mail<input name="c" required></label>
+<label>Что хотите автоматизировать<textarea name="t" id="t" rows="3" placeholder="Опишите вашу задачу…"></textarea></label>
+<button class="btn" type="submit">Получить предложение</button>
+<div class="modal" id="m"><div class="box"><h3>Спасибо за заявку!</h3><p>Мы свяжемся с вами в ближайшее время.</p><button class="btn" type="button" id="mc">Закрыть</button></div></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Bizy_AI. Боты-аналитики для бизнеса.</span><span>hello@example.com</span></div></footer>
+
+<script>
+var ta=document.getElementById('t');
+function grow(){ta.style.height='auto';ta.style.height=ta.scrollHeight+2+'px';}
+ta.addEventListener('input',grow);
+var m=document.getElementById('m');
+function closeM(){m.classList.remove('on');}
+document.querySelectorAll('details').forEach(function(d){d.addEventListener('click',function(e){if(!e.target.closest('summary'))d.open=false;});});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();m.classList.add('on');this.reset();grow();});
+document.getElementById('mc').addEventListener('click',closeM);
+m.addEventListener('click',function(e){if(e.target===m)closeM();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+</script>
+</body>
+</html>
